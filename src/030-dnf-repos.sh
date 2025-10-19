@@ -40,7 +40,7 @@ sudo dnf install -y \
 
 # Enable various repository
 log_info "Add various repository"
-sudo cp "${SCRIPT_PATH}/yum.repos.d/*.repo" /etc/yum.repos.d/
+sudo cp ${SCRIPT_PATH}/yum.repos.d/*.repo /etc/yum.repos.d/
 
 # Enable Docker repository
 log_info "Add Docker repository"

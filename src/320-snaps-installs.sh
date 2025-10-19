@@ -28,7 +28,6 @@ list=(
 #    "microk8s --classic"
     "logseq --classic"
     "mqttx"
-    "nordvpn"
     "obsidian --classic"
     "postman --classic"
 #    "pycharm-community --classic"
