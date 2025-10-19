@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/../common.sh"
+
+log_info "snap packages installation started"
+
+# https://code.visualstudio.com/docs/setup/linux#_snap
+
+list=(
+    "snap-store"
+    "android-studio --classic"
+    "bitwarden"
+    "brave"
+    "clion --classic"
+    "code --classic"
+#    "datagrip --classic"
+    "deezer"
+    "discord"
+    "drawio --classic"
+#    "flutter --classic"
+#    "flutter-desktop-embedding --classic"
+    "freelens --classic"
+    "goland --classic"
+    "insomnia"
+#    "intellij-idea-community --classic"
+    "intellij-idea-ultimate --classic"
+#    "kotlin --classic"
+#    "microk8s --classic"
+    "nordvpn"
+    "postman --classic"
+#    "pycharm-community --classic"
+    "pycharm-professional --classic"
+#    "rubymine --classic"
+    "slack --classic"
+    "spotify"
+#    "webstorm --classic"
+)
+
+# Enable snapd
+log_info "Ensuring snapd is installed"
+sudo dnf install snapd
+sudo ln -s /var/lib/snapd/snap /snap
+
+log_info "installing snap packages"
+for pkg in "${list[@]}"; do
+    # todo do list existing only once
+    if snap list | grep -q "^${pkg%% *} "; then
+        log_info "Snap package $pkg is already installed, skipping."
+    else
+        log_info "Installing snap package: $pkg"
+        if sudo snap install $pkg; then
+            log_success "Successfully installed snap package: $pkg"
+        else
+            log_error "Failed to install snap package: $pkg"
+        fi
+    fi
+done
+
+log_info "snap packages installation success"
