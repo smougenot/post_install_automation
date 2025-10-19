@@ -5,8 +5,14 @@ log_info "Flatpak packages installation started"
 
 list=(
     "io.github.martchus.syncthingtray"
-    "com.nordvpn.NordVPN"
+    "com.ranfdev.DistroShelf"
+    "io.missioncenter.MissionCenter"
+
 )
+
+log_info "flatpak update"
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak update -y
 
 log_info "installing flatpak packages"
 for pkg in "${list[@]}"; do
@@ -14,7 +20,7 @@ for pkg in "${list[@]}"; do
     if flatpak list | grep -q "^${pkg} "; then
         log_info "Flatpak package $pkg is already installed, skipping."
     else
-        log_info "Installing flatpak package: $pkg" 
+        log "Installing flatpak package: $pkg" 
         if flatpak install -y $pkg; then
             log_success "Successfully installed flatpak package: $pkg"
         else

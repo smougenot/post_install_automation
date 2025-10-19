@@ -13,7 +13,4 @@ log_info "dnf upgrade"
 sudo dnf upgrade -y
 sudo dnf autoremove -y
 
-log_info "flatpak update"
-flatpak update -y
-
 log_success "DNF update and clean completed successfully"

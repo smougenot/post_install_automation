@@ -18,6 +18,7 @@ list=(
     "filezilla"
     "firefox"
     "flameshot"
+    "gh"
     "gimp"
     "git"
     "gnome-extensions-app"

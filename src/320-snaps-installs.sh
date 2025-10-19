@@ -8,11 +8,13 @@ log_info "snap packages installation started"
 list=(
     "snap-store"
 #    "android-studio --classic"
+    "anki-desktop"
     "bitwarden"
     "brave"
 #    "clion --classic"
     "code --classic"
 #    "datagrip --classic"
+    "dbeaver-ce"
     "discord"
     "drawio --classic"
 #    "flutter --classic"
@@ -47,7 +49,7 @@ log_info "installing snap packages"
 for pkg in "${list[@]}"; do
     # todo do list existing only once
     if snap list | grep -q "^${pkg%% *} "; then
-        log_info "Snap package $pkg is already installed, skipping."
+        log "Snap package $pkg is already installed, skipping."
     else
         log_info "Installing snap package: $pkg"
         if sudo snap install $pkg; then
