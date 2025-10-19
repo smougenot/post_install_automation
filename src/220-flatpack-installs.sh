@@ -1,5 +1,26 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common.sh"
 
-log_info "DNF packages installation started"
+log_info "Flatpak packages installation started"
 
+list=(
+    "io.github.martchus.syncthingtray"
+    "com.nordvpn.NordVPN"
+)
+
+log_info "installing flatpak packages"
+for pkg in "${list[@]}"; do
+    # todo do list existing only once
+    if flatpak list | grep -q "^${pkg} "; then
+        log_info "Flatpak package $pkg is already installed, skipping."
+    else
+        log_info "Installing flatpak package: $pkg" 
+        if flatpak install -y $pkg; then
+            log_success "Successfully installed flatpak package: $pkg"
+        else
+            log_error "Failed to install flatpak package: $pkg"
+        fi
+    fi
+done
+
+log_info "Flatpak packages installation completed successfully"
