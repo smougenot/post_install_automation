@@ -9,6 +9,7 @@ list=(
     "snap-store"
 #    "android-studio --classic"
     "anki-desktop"
+    "aws-cli --classic"
     "bitwarden"
     "brave"
 #    "clion --classic"
