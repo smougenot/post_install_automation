@@ -21,6 +21,7 @@ list=(
     "gh"
     "gimp"
     "git"
+    "git-absorb"
     "gnome-extensions-app"
     "gnome-tweaks"
     "google-chrome-stable"

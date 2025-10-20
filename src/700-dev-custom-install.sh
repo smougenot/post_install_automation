@@ -28,12 +28,13 @@ log_info "Installing Java via SDKMAN"
 # Current LTS
 sdk install java 21.0.8-amzn
 # Former LTS
-sdk install java 17.0.16-amzn
+sdk install java 17.0.16-amzn < <(echo "n")
 # Next LTS
-sdk install java 25-amzn
+sdk install java 25-amzn < <(echo "n")
 
 sdk default java 21.0.8-amzn
 sdk current java
+sdk flush tmp
 
 # Install nvm
 log_info "Installing NVM"
