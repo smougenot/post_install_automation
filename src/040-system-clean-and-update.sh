@@ -1,4 +1,7 @@
-#!/usr/bin/env bash
+#!/usr/bin/env 
+set -o pipefail   # honor exit codes when piping
+set -o nounset    # fail on unset variables
+
 source "$(dirname "$0")/../common.sh"
 
 log_info "DNF update and clean started"

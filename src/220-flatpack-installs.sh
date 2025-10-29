@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+set -o pipefail   # honor exit codes when piping
+set -o nounset    # fail on unset variables
+
 source "$(dirname "$0")/../common.sh"
 
 log_info "Flatpak packages installation started"

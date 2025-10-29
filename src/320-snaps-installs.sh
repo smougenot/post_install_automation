@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+set -o pipefail   # honor exit codes when piping
+set -o nounset    # fail on unset variables
+
 source "$(dirname "$0")/../common.sh"
 
 log_info "snap packages installation started"
@@ -11,7 +14,6 @@ list=(
     "anki-desktop"
     "aws-cli --classic"
     "bitwarden"
-    "brave"
 #    "clion --classic"
     "code --classic"
 #    "datagrip --classic"
@@ -26,19 +28,16 @@ list=(
 #    "intellij-idea-community --classic"
     "intellij-idea-ultimate --classic"
 #    "kotlin --classic"
-#    "microk8s --classic"
     "keepassxc --classic"
-#    "microk8s --classic"
     "logseq --classic"
     "mqttx"
     "obsidian --classic"
     "postman --classic"
 #    "pycharm-community --classic"
-#    "pycharm-professional --classic"
+    "pycharm-professional --classic"
 #    "rubymine --classic"
     "slack --classic"
     "spotify"
-#    "webstorm --classic"
 )
 
 # Enable snapd

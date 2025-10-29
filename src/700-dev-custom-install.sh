@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -o pipefail   # honor exit codes when piping
+set -o nounset    # fail on unset variables
 
 #
 # Only install that could not be done via dnf, snap or flatpak

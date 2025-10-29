@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -o pipefail   # honor exit codes when piping
 set -o nounset    # fail on unset variables
+
 SCRIPT_PATH=$(dirname $0)
 
 source "${SCRIPT_PATH}/../common.sh"

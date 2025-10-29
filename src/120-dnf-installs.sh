@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+set -o pipefail   # honor exit codes when piping
+set -o nounset    # fail on unset variables
+
 source "$(dirname "$0")/../common.sh"
 
 log_info "DNF packages installation started"
@@ -6,6 +9,7 @@ log_info "DNF packages installation started"
 # list of packages to install
 list=(
     "bash-completion"
+    "brave-browser"
     "btop"
     "chromium"
     "containerd.io" 
@@ -30,12 +34,15 @@ list=(
     "hdparm"
     "htop"
     "iotop"
+    "inkscape"
     "megasync"
+    "menulibre"
     "nautilus-megasync"
     "mtr"
     "ncdu"
     "net-tools"
     "nvme-cli"
+    "openfortivpn"
     "openldap-clients"
     "peek"
     "pgadmin4"

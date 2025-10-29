@@ -46,4 +46,8 @@ sudo cp ${SCRIPT_PATH}/yum.repos.d/*.repo /etc/yum.repos.d/
 log_info "Add Docker repository"
 sudo dnf config-manager addrepo --overwrite --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
 
+# Enable Brave repository
+log_info "Add Brave repository"
+sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+
 log_success "DNF repositories configuration success"
