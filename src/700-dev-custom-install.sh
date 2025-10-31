@@ -10,6 +10,18 @@ source "$(dirname "$0")/../common.sh"
 
 log_info "Development tools installation started"
 
+# Git configuration only if not already set
+if git config --global user.name &> /dev/null && git config --global user.email &> /dev/null; then
+    log_info "Git global user.name and user.email are already set."
+else
+    log_info "Setting Git global user.name and user.email."
+    # gathering user input could be added here
+    read -p "Enter your Git user.name: " git_user_name
+    read -p "Enter your Git user.email: " git_user_email
+    git config --global user.name "$git_user_name"
+    git config --global user.email "$git_user_email"
+fi
+
 # sdkman installation
 if [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]]; then
     log "SDKMAN is already installed."
